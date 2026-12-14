@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>APEX ARENA — شوتر منظور أول</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div id="vignette"></div>
+  <div id="topbar">
+    <div id="waveLabel">الموجة 1</div>
+    <div id="scoreLabel">0 <small>SCORE</small></div>
+  </div>
+
+  <div id="crosshair">
+    <i class="l"></i><i class="r"></i><i class="t"></i><i class="b"></i><i id="chdot"></i>
+  </div>
+  <div id="hitmarker">✕</div>
+
+  <div id="killfeed"></div>
+  <div id="dmgLayer"></div>
+  <div id="banner"></div>
+  <div id="damageVignette"></div>
+  <div id="lowHealth"></div>
+
+  <div id="vitals">
+    <div class="vrow">
+      <span class="vlabel">SHIELD</span>
+      <div class="vbar"><div id="shieldFill" class="vfill shield"></div></div>
+      <span id="shieldNum" class="vnum">100</span>
+    </div>
+    <div class="vrow">
+      <span class="vlabel">HEALTH</span>
+      <div class="vbar"><div id="healthFill" class="vfill health"></div></div>
+      <span id="healthNum" class="vnum">100</span>
+    </div>
+  </div>
+
+  <div id="ammo">
+    <div id="weaponName">R-301</div>
+    <div id="ammoLine"><span id="ammoMag">30</span><span id="ammoReserve">/ 300</span></div>
+    <div id="reloadBar"><i></i></div>
+  </div>
+
+  <div id="hint">ESC للإيقاف المؤقت</div>
+</div>
+
+<div id="menu">
+  <div class="menu-bg"></div>
+  <div class="menu-inner">
+    <div class="logo">
+      <span class="logo-apex">APEX</span><span class="logo-arena">ARENA</span>
+    </div>
+    <div class="subtitle">شوتر منظور أول · حركة سريعة · تصويب دقيق</div>
+
+    <div class="panel" id="startPanel">
+      <div class="legend-row"><b>WASD</b> حركة</div>
+      <div class="legend-row"><b>SHIFT</b> جري</div>
+      <div class="legend-row"><b>CTRL</b> انزلاق أثناء الجري</div>
+      <div class="legend-row"><b>SPACE</b> قفز / قفز من الانزلاق</div>
+      <div class="legend-row"><b>زر الفأرة الأيمن</b> تصويب دقيق (ADS)</div>
+      <div class="legend-row"><b>1 / 2 / 3</b> تبديل السلاح</div>
+      <div class="legend-row"><b>R</b> إعادة تلقيم</div>
+      <div class="legend-row"><b>ESC</b> إيقاف مؤقت</div>
+      <div class="sens-row">
+        <span>حساسية التصويب</span>
+        <input id="sens" type="range" min="1" max="10" step="0.1" value="5" />
+        <b id="sensVal">5.0</b>
+      </div>
+      <button id="startBtn" class="btn">ابدأ اللعب</button>
+      <div class="tip">نصيحة: صوّب على الرأس — الضرر ×1.8، والانزلاق يخفض دقة الأعداء عليك.</div>
+    </div>
+
+    <div class="panel hidden" id="pausePanel">
+      <div class="panel-title">إيقاف مؤقت</div>
+      <button id="resumeBtn" class="btn">متابعة</button>
+      <button id="restartBtn2" class="btn ghost">إعادة من البداية</button>
+    </div>
+
+    <div class="panel hidden" id="deathPanel">
+      <div class="panel-title red">تم القضاء عليك</div>
+      <div class="deathStats">
+        <div><span id="deathWave">0</span><small>الموجة</small></div>
+        <div><span id="deathKills">0</span><small>قتلى</small></div>
+        <div><span id="deathScore">0</span><small>نقاط</small></div>
+        <div><span id="deathBest">0</span><small>أفضل</small></div>
+      </div>
+      <button id="restartBtn" class="btn">حاول مرة أخرى</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
