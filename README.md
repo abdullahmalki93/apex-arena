@@ -6,7 +6,11 @@
 
 ![APEX ARENA](screenshots/00_menu.png)
 
-## التشغيل
+## العب الآن
+
+**<https://abdullahmalki93.github.io/apex-arena/>** — لا تحميل، لا تثبيت.
+
+## التشغيل محلياً
 
 - افتح `index.html` بنقرة مزدوجة.
 - أو `start.bat` (سيرفر محلي بسيط، أنظف لبعض المتصفحات).
