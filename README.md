@@ -68,4 +68,4 @@ The whole engine is plain JavaScript — one renderer, one scene, one update loo
 
 Weapon tuning lives in the `weapons` object at the top of `game.js`; movement tuning lives in `updatePlayer(dt)`.
 
-**Licence:** MIT. Three.js r137 is MIT. See `LICENSE`.
+**Licence:** MIT for the game code (`LICENSE`). Three.js r137 in `vendor/` is Copyright (c) 2010-2022 three.js authors, also MIT.
